@@ -1,5 +1,7 @@
 # PHP2Shell Response Playbook
 
+[![CyberAgents Exchange](https://img.shields.io/endpoint?url=https%3A%2F%2Fexchange.tenable.com%2Fapi%2Fplaybooks%2Fphp2shell-response-playbook%2Fbadge.json&style=flat-square)](https://exchange.tenable.com/playbooks/php2shell-response-playbook/)
+
 A Claude Code playbook that runs Tenable's three-step response to PHP2Shell (CVE-2026-109618 and CVE-2026-109619, pre-authentication remote code execution in PHP). One command, `/php2shell-playbook`, chains three CyberAgents Exchange skills. It writes a handoff file after each step, so the person who finds and fixes can hand off to the person who hunts.
 
 | Step | Question | Skill |
@@ -54,6 +56,16 @@ The playbook only reads data. It never patches, scans, tags or changes anything 
 - **Tenable One Foundation or Advanced**, with Hexa AI MCP turned on under Settings > Hexa AI, and a role of Standard User or higher. The Hexa MCP is not available in FedRAMP Moderate environments.
 - **Python 3.9 or later.** `playbook.py` uses only the standard library.
 - What the three skills need, which is listed in their READMEs: Python 3 and Chrome for step 1's PDF, and for SOC-Hunter, its Python packages and a SIEM or EDR MCP server.
+
+<!-- cyberagents-exchange:install:start -->
+## Install the vetted version
+
+Give your coding agent this prompt to install exactly the commit the CyberAgents Exchange AI Inspector reviewed:
+
+```text
+Install PHP2Shell Response Playbook at the commit the CyberAgents Exchange vetted. Fetch https://exchange.tenable.com/api/playbooks/php2shell-response-playbook.json. If tier is not "vetted" or vetted_commit_sha is empty, stop and tell me this listing is not currently vetted, and don't install anything. Otherwise clone the repository at the record's github_url, check out vetted_commit_sha, and confirm `git rev-parse HEAD` matches it exactly; if it doesn't, stop and tell me. Then install from that checkout by following its README, skipping any step that clones or pulls the repository again. Don't update it later with git pull; to move to a newer vetted commit, run this prompt again.
+```
+<!-- cyberagents-exchange:install:end -->
 
 ## Set up the Tenable Hexa AI MCP
 
